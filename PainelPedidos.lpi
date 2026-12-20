@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <PathDelim Value="\"/>
+    <General>
+      <Flags>
+        <CompatibilityMode Value="True"/>
+      </Flags>
+      <SessionStorage Value="InProjectDir"/>
+      <Title Value="PainelPedidos"/>
+      <Scaled Value="True"/>
+      <ResourceType Value="res"/>
+      <UseXPManifest Value="True"/>
+      <XPManifest>
+        <DpiAware Value="True"/>
+      </XPManifest>
+      <Icon Value="0"/>
+    </General>
+    <BuildModes Count="1">
+      <Item1 Name="Default" Default="True"/>
+    </BuildModes>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+    <RunParams>
+      <FormatVersion Value="2"/>
+    </RunParams>
+    <RequiredPackages Count="6">
+      <Item1>
+        <PackageName Value="zcomponentdesign"/>
+      </Item1>
+      <Item2>
+        <PackageName Value="rxnew"/>
+      </Item2>
+      <Item3>
+        <PackageName Value="richmemopackage"/>
+      </Item3>
+      <Item4>
+        <PackageName Value="zcomponent"/>
+      </Item4>
+      <Item5>
+        <PackageName Value="pkGradeTouch"/>
+      </Item5>
+      <Item6>
+        <PackageName Value="LCL"/>
+      </Item6>
+    </RequiredPackages>
+    <Units Count="28">
+      <Unit0>
+        <Filename Value="PainelPedidos.lpr"/>
+        <IsPartOfProject Value="True"/>
+      </Unit0>
+      <Unit1>
+        <Filename Value="unitpainelpedidos.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrmPainelPedido"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="unitPainelPedidos"/>
+      </Unit1>
+      <Unit2>
+        <Filename Value="unitgerenciadordisplay.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitGerenciadorDisplay"/>
+      </Unit2>
+      <Unit3>
+        <Filename Value="interfaces\unitipainelsetor.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitIpainelSetor"/>
+      </Unit3>
+      <Unit4>
+        <Filename Value="interfaces\uniticoordenadas.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitICoordenadas"/>
+      </Unit4>
+      <Unit5>
+        <Filename Value="interfaces\unitigerenciadordisplay.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitIGerenciadorDisplay"/>
+      </Unit5>
+      <Unit6>
+        <Filename Value="interfaces\uniticontrolepainelsetor.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitIControlePainelSetor"/>
+      </Unit6>
+      <Unit7>
+        <Filename Value="unitpainelsetor.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitPainelSetor"/>
+      </Unit7>
+      <Unit8>
+        <Filename Value="interfaces\unitpedidoconta.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitPedidoConta"/>
+      </Unit8>
+      <Unit9>
+        <Filename Value="interfaces\unitgradedopainel.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitGradedoPainel"/>
+      </Unit9>
+      <Unit10>
+        <Filename Value="interfaces\unitpaineldagrade.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitPaineldaGrade"/>
+      </Unit10>
+      <Unit11>
+        <Filename Value="interfaces\unitpaineldagradecabecalho.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitPaineldaGradeCabecalho"/>
+      </Unit11>
+      <Unit12>
+        <Filename Value="unitpedidocontaitem.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitPedidoContaItem"/>
+      </Unit12>
+      <Unit13>
+        <Filename Value="uniteventospainel.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitEventosPainel"/>
+      </Unit13>
+      <Unit14>
+        <Filename Value="unitpaineldagradecorpo.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitPaineldaGradeCorpo"/>
+      </Unit14>
+      <Unit15>
+        <Filename Value="unitfrmbaixapedido.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrmBaixaPedido"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit15>
+      <Unit16>
+        <Filename Value="utilset.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="utilSet"/>
+      </Unit16>
+      <Unit17>
+        <Filename Value="unitfrmconfiguracaopainel.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrmConfiguracaoPainel"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="unitFrmConfiguracaoPainel"/>
+      </Unit17>
+      <Unit18>
+        <Filename Value="unitfrmbaixar.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrmBaixar"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="unitFrmBaixar"/>
+      </Unit18>
+      <Unit19>
+        <Filename Value="DataSet\unitdm.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="DM"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="DataModule"/>
+        <UnitName Value="unitDM"/>
+      </Unit19>
+      <Unit20>
+        <Filename Value="DatasetDao\unitsetor_paineldao.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitSetor_PainelDao"/>
+      </Unit20>
+      <Unit21>
+        <Filename Value="DAO\unitcampodao.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitCampoDao"/>
+      </Unit21>
+      <Unit22>
+        <Filename Value="DAO\unitdao.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitDao"/>
+      </Unit22>
+      <Unit23>
+        <Filename Value="DAO\unitdatasetjsonst.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitDataSetJSonST"/>
+      </Unit23>
+      <Unit24>
+        <Filename Value="DAO\unitidao.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitIdao"/>
+      </Unit24>
+      <Unit25>
+        <Filename Value="DatasetDao\unitconta_pedido_paineldao.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitConta_Pedido_PainelDao"/>
+      </Unit25>
+      <Unit26>
+        <Filename Value="DatasetDao\unitconta_pedido_painel_itemdao.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitConta_Pedido_Painel_ItemDao"/>
+      </Unit26>
+      <Unit27>
+        <Filename Value="DatasetDao\unitsetor_painel_grupodao.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="unitSetor_Painel_GrupoDao"/>
+      </Unit27>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <PathDelim Value="\"/>
+    <Target>
+      <Filename Value="PainelPedidos"/>
+    </Target>
+    <SearchPaths>
+      <IncludeFiles Value="$(ProjOutDir)"/>
+      <OtherUnitFiles Value="interfaces;DataSet;DatasetDao;DAO"/>
+      <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
+    </SearchPaths>
+    <Linking>
+      <Debugging>
+        <DebugInfoType Value="dsDwarf3"/>
+        <UseExternalDbgSyms Value="True"/>
+      </Debugging>
+      <Options>
+        <Win32>
+          <GraphicApplication Value="True"/>
+        </Win32>
+      </Options>
+    </Linking>
+  </CompilerOptions>
+  <Debugging>
+    <Exceptions Count="4">
+      <Item1>
+        <Name Value="EAbort"/>
+      </Item1>
+      <Item2>
+        <Name Value="ECodetoolError"/>
+      </Item2>
+      <Item3>
+        <Name Value="EFOpenError"/>
+      </Item3>
+      <Item4>
+        <Name Value="EClassNotFound"/>
+      </Item4>
+    </Exceptions>
+  </Debugging>
+</CONFIG>

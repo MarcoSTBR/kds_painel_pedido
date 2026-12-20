@@ -1,0 +1,32 @@
+@"
+# Binarios e arquivos gerados pela compilacao
+*.exe
+*.dll
+*.res
+*.compiled
+*.dbg
+*.ppu
+*.o
+*.or
+*.a
+*.lrs
+*.rst
+*.rsj
+*.lrt
+
+# Pastas geradas pelo Lazarus
+lib/
+backup/
+backup/
+Backup_20_12_2026/
+Meta/
+Fase/
+
+
+
+# Arquivos locais da IDE (sessao do usuario)
+*.lps
+
+# Logs e backups
+*.log
+*.bak

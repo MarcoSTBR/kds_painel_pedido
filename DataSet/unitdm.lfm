@@ -1,0 +1,144 @@
+object DM: TDM
+  OnCreate = DataModuleCreate
+  OnDestroy = DataModuleDestroy
+  OldCreateOrder = False
+  Height = 696
+  HorizontalOffset = 618
+  VerticalOffset = 0
+  Width = 698
+  object ZConnectionP: TZConnection
+    ControlsCodePage = cCP_UTF8
+    Properties.Strings = (
+      'RawStringEncoding=DB_CP'
+    )
+    TransactIsolationLevel = tiReadCommitted
+    DisableSavepoints = False
+    Port = 0
+    Database = 'C:\ST\ProjetoAnequimPlus\ImpressaoRemota\V1\DADOS\DB_COMANDEIRA.GDB'
+    User = 'SYSDBA'
+    Password = 'masterkey'
+    Protocol = 'firebird'
+    Left = 405
+    Top = 176
+  end
+  object ZQConta_Pedido_Remoto: TZQuery
+    Connection = ZConnectionP
+    SQL.Strings = (
+      'select * from IMPRESSORAS'
+    )
+    Params = <>
+    Left = 520
+    Top = 152
+  end
+  object ZQContaPedido_Painel: TZQuery
+    Connection = ZConnectionP
+    SQL.Strings = (
+      'select * from IMPRESSORAS'
+    )
+    Params = <>
+    Left = 520
+    Top = 208
+  end
+  object ZQContaPedido_Painel_Item: TZQuery
+    Connection = ZConnectionP
+    SQL.Strings = (
+      'select * from IMPRESSORAS'
+    )
+    Params = <>
+    Left = 520
+    Top = 264
+  end
+  object ZQImpressora: TZQuery
+    Connection = ZConnectionP
+    SQL.Strings = (
+      'select * from IMPRESSORAS'
+    )
+    Params = <>
+    Left = 528
+    Top = 328
+  end
+  object ZQSetor_Imp_Itens: TZQuery
+    Connection = ZConnectionP
+    SQL.Strings = (
+      'select * from IMPRESSORAS'
+    )
+    Params = <>
+    Left = 520
+    Top = 392
+  end
+  object ZQSetor_Painel_Grupo: TZQuery
+    Connection = ZConnectionP
+    SQL.Strings = (
+      'select * from IMPRESSORAS'
+    )
+    Params = <>
+    Left = 520
+    Top = 464
+  end
+  object ZQSetor_imp: TZQuery
+    Connection = ZConnectionP
+    SQL.Strings = (
+      'select * from IMPRESSORAS'
+    )
+    Params = <>
+    Left = 520
+    Top = 544
+  end
+  object ZQSetor_Imp_Terminal: TZQuery
+    Connection = ZConnectionP
+    SQL.Strings = (
+      'select * from IMPRESSORAS'
+    )
+    Params = <>
+    Left = 520
+    Top = 608
+  end
+  object ZQSetor_painel: TZQuery
+    Connection = ZConnectionP
+    SQL.Strings = (
+      'select * from IMPRESSORAS'
+    )
+    Params = <>
+    Left = 352
+    Top = 408
+  end
+  object ZQSetor_Imp_Ambiente: TZQuery
+    Connection = ZConnectionP
+    SQL.Strings = (
+      'select * from IMPRESSORAS'
+    )
+    Params = <>
+    Left = 336
+    Top = 480
+  end
+  object ZQSetor_Painel_Ambiente: TZQuery
+    Connection = ZConnectionP
+    SQL.Strings = (
+      'select * from IMPRESSORAS'
+    )
+    Params = <>
+    Left = 312
+    Top = 576
+  end
+  object ZConnection1: TZConnection
+    ControlsCodePage = cCP_UTF8
+    DisableSavepoints = False
+    Port = 0
+    Left = 67
+    Top = 238
+  end
+  object ZQuery1: TZQuery
+    Params = <>
+    Left = 52
+    Top = 333
+  end
+  object ZQSetor_PainelDao: TZQuery
+    Connection = ZConnectionP
+    SQL.Strings = (
+      'select * from IMPRESSORAS'
+    )
+    Params = <>
+    Left = 312
+    Top = 288
+  end
+end
