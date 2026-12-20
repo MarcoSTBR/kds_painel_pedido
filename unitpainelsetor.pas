@@ -35,6 +35,7 @@ uses
         Controler      : TLabel ;
         GradedoPainel  : TGradedoPainel ;
         EditControle   : TEdit ;
+        Carregado      : boolean ;   // ja desenhou ao menos uma vez
         procedure Enter(Sender : TObject) ;
         procedure Exit(Sender : TObject) ;
 

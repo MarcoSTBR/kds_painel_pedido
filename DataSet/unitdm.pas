@@ -33,6 +33,7 @@ type
      procedure loadParametros ; overload ;
   public
      function getTZQuery(Nome : string) : TZQuery ;
+     procedure Reconectar ;
 //    function QueryNew : TZQuery ;
 //     procedure DeletaQuery(q : TZQuery) ;
   end;
@@ -92,6 +93,17 @@ begin
        end;
     end;
    raise Exception.Create('TZQuery '+Nome+' não encontrado!');
+end;
+
+
+procedure TDM.Reconectar;
+begin
+  try
+    ZConnectionP.Disconnect;
+  except
+    // a conexao pode ja estar invalida; ignora e tenta conectar de novo
+  end;
+  ZConnectionP.Connected := True;
 end;
 
 

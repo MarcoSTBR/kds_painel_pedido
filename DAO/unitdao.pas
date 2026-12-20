@@ -68,7 +68,7 @@ end;
 
 destructor TDaoFilters.destroy;
 begin
-  //FreeAndNil(jaa) ;
+  FreeAndNil(jaa) ;
   inherited destroy;
 end;
 
@@ -197,9 +197,13 @@ begin
        ZQ.Close;
      ZQ.SQL.Text:= sql;
      ZQ.Open;
-     if not ZQ.EOF then
-       itens := DataSetJSonST.DataSetToJSONArray(ZQ)
-      else itens := TJSONArray.Create ;
+     try
+       if not ZQ.EOF then
+         itens := DataSetJSonST.DataSetToJSONArray(ZQ)
+        else itens := TJSONArray.Create ;
+     finally
+       ZQ.Close;
+     end;
    end;
   //ShowMessage(itens.AsJSON);
 
@@ -305,6 +309,7 @@ begin
     if ZQ.FieldByName(getIndex).IsNull then
       raise Exception.Create('Tabela '+getTabela+' UUID '+uuid+' Não Encontrado!')
      else Result := DataSetJSonST.DataSetToJSON(ZQ);
+    ZQ.Close;
    end;
 end;
 
@@ -458,6 +463,7 @@ begin
     if ZQ.FieldByName(getIndex).IsNull then
       raise Exception.Create(getTabela+' Não Encontrado! '+getIndex+' = '+ id)
      else Result := DataSetJSonST.DataSetToJSON(ZQ);
+    ZQ.Close;
    end;
 end;
 

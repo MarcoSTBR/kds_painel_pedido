@@ -67,6 +67,7 @@ begin
   FDATA                := StringToDataTime(J.FindPath('DATA').AsString) ;
   FSTATUS              := J.FindPath('STATUS').AsInteger ;
   FITENS               := TStringList.Create ;
+  FITENS.OwnsObjects   := True ;   // libera os TPedidoContaItem junto com o pedido
 end;
 
 destructor TPedidoConta.Destroy;

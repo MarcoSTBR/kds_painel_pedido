@@ -143,10 +143,18 @@ begin
 end;
 
 procedure TGradeDoPainel.CarregarItens;
-var i, posicaoItem : integer ;
+var i, posicaoItem, ultima : integer ;
     PedidoConta : TPedidoConta ;
 begin
 //  posicaoItem := FPosicao ;
+  // se a lista encolheu (pedido baixado/removido), nao deixa a pagina fora do intervalo
+  if (getMax > 0) and Assigned(ListItens) then
+   begin
+     ultima := ListItens.Count div getMax ;
+     if (ListItens.Count mod getMax) <> 0 then inc(ultima) ;
+     if ultima < 1 then ultima := 1 ;
+     if Pagina > ultima then Pagina := ultima ;
+   end;
   posicaoItem := (Pagina * getMax) - getMax ;
   for i:= Low(ListPaineis) to High(ListPaineis) do
     begin

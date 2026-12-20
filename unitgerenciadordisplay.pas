@@ -175,34 +175,63 @@ begin
 end;
 
 procedure TGerenciadorDisplay.CarregarContas(PainelSetor: TPainelSetor);
-var i, y, z, indice : integer ;
-     Jaar, JaarIt : TJSONArray ;
-    // PainelSetor : TPainelSetor ;
-     PedidoConta : TPedidoConta ;
+var y, z, indice : integer ;
+    Jaar, JaarIt : TJSONArray ;
+    PedidoConta : TPedidoConta ;
+    IdsAtuais : TStringList ;
+    mudou : boolean ;
 begin
+  mudou := false ;
   Jaar := getFiltroPedidos(PainelSetor.ID) ;
+  IdsAtuais := TStringList.Create ;
   try
-  for y:=0 to Jaar.Count-1 do
-    begin
+    // 1) tira da tela os pedidos que nao estao mais pendentes no banco
+    //    (baixados em outro terminal, cancelados, etc.)
+    for y:=0 to Jaar.Count-1 do
+      IdsAtuais.Add(Jaar.Items[y].FindPath('ID').AsString) ;
+
+    for y:=PainelSetor.CONTAS.Count-1 downto 0 do
+      if IdsAtuais.IndexOf(PainelSetor.CONTAS[y]) = -1 then
+       begin
+         TPedidoConta(PainelSetor.CONTAS.Objects[y]).Free ;
+         PainelSetor.CONTAS.Delete(y) ;
+         mudou := true ;
+       end;
+
+    // 2) inclui os pedidos novos
+    for y:=0 to Jaar.Count-1 do
+     begin
        indice := PainelSetor.CONTAS.IndexOf(Jaar.Items[y].FindPath('ID').AsString) ;
        if indice = -1 then
         begin
           PedidoConta := TPedidoConta.Create(Jaar.Items[y]);
-          JaarIt := getFiltroPedidosItens(PedidoConta.ID) ;
-          for z:=0 to JaarIt.Count-1 do
-            begin
-              PedidoConta.ITENS.AddObject(inttostr(z),Tobject(TPedidoContaItem.Create(JaarIt.Items[z])));
+          try
+            JaarIt := getFiltroPedidosItens(PedidoConta.ID) ;
+            try
+              for z:=0 to JaarIt.Count-1 do
+                PedidoConta.ITENS.AddObject(inttostr(z),Tobject(TPedidoContaItem.Create(JaarIt.Items[z])));
+            finally
+              JaarIt.Free ;
             end;
-          PainelSetor.CONTAS.AddObject(Jaar.Items[y].FindPath('ID').AsString,TObject(PedidoConta));
-          JaarIt.Free;
+            PainelSetor.CONTAS.AddObject(Jaar.Items[y].FindPath('ID').AsString,TObject(PedidoConta));
+          except
+            PedidoConta.Free ;
+            raise ;
+          end;
+          mudou := true ;
         end;
-    end;
-  PainelSetor.Display();
+     end;
 
+    // 3) so redesenha se algo mudou (ou na primeira carga)
+    if mudou or (not PainelSetor.Carregado) then
+     begin
+       PainelSetor.Display() ;
+       PainelSetor.Carregado := true ;
+     end;
   finally
-     Jaar.Free;
+    IdsAtuais.Free ;
+    Jaar.Free ;
   end;
-
 end;
 
 procedure TGerenciadorDisplay.DescarregarContas;
