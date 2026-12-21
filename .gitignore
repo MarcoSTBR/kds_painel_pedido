@@ -30,3 +30,9 @@ Fase/
 # Logs e backups
 *.log
 *.bak
+
+heap.trc 
+heap_fase1.trc
+Fase1.patch
+Painel_Pedido.zip
+"@
