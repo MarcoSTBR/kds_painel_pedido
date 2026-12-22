@@ -35,6 +35,8 @@ uses
        ListItens            : TStringList ;
        FAddItemDisplay      : TAddItemDisplay ;
        FTimerCabecalhoPedidoConta : TTimerCabecalhoPedidoConta ;
+       FTimerScroll : TTimer ;
+       procedure TimerScrollTimer(Sender: TObject) ;
        procedure criar_paineis ;
        procedure setColunas(AValue: integer);
        procedure SetFoco(AValue: boolean);
@@ -98,6 +100,7 @@ begin
     //Painel.Parent:= PainelPrincipal ;
     Painel       := TPaineldaGrade.Create(self) ;
     Painel.Parent:= SELF ;
+    Painel.Corpo.Indice := i ;
     ListPaineis[i] := Painel ;
    end;
   AlinharPaineis;
@@ -317,9 +320,21 @@ begin
   if Assigned(FPaginacao) then FPaginacao(Pagina, getFocoNumItem, ListItens.Count) ;
 end;
 
+procedure TGradeDoPainel.TimerScrollTimer(Sender: TObject);
+var i: integer;
+begin
+  for i := Low(ListPaineis) to High(ListPaineis) do
+    if ListPaineis[i].Visible then
+      ListPaineis[i].Corpo.AvancarScroll;
+end;
+
 constructor TGradeDoPainel.Create(TheOwner: TComponent);
 begin
   inherited Create(TheOwner) ;
+  FTimerScroll := TTimer.Create(Self);
+  FTimerScroll.Interval := 500;
+  FTimerScroll.OnTimer := @TimerScrollTimer;
+  FTimerScroll.Enabled := True;
   AOwner           := TheOwner ;
   FColunas         := 5 ;
   FLinhas          := 2 ;

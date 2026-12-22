@@ -320,7 +320,7 @@ begin
         if length(Trim(Aux2)) > 0 then
           Txt  :=  Txt + #13 +'Obs: '+ Aux2 ;
      end;
-    StaticText.Caption := Txt ;
+    Texto := Txt ;
    end;
 end;
 
