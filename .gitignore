@@ -1,4 +1,3 @@
-@"
 # Binarios e arquivos gerados pela compilacao
 *.exe
 *.dll
@@ -22,18 +21,16 @@ Backup_20_12_2026/
 Meta/
 Fase/
 
-
-
 # Arquivos locais da IDE (sessao do usuario)
 *.lps
 
 # Logs e backups
+*.lps
 *.log
 *.bak
-
-heap.trc 
-heap_fase1.trc
-Fase1.patch
-Painel_Pedido.zip
-"@
+*.trc
+*.patch
 *.zip
+
+# Configuracao local do cliente
+conf_anequim.ini
