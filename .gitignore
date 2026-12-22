@@ -25,7 +25,7 @@ Fase/
 *.lps
 
 # Logs e backups
-*.lps
+
 *.log
 *.bak
 *.trc
