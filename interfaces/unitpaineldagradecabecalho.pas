@@ -84,13 +84,15 @@ begin
 
   LabelContaData.Align   := alClient;
 
-  LabelConta        := TLabel.Create(LabelContaData);
-  LabelConta.Parent := LabelContaData ;
-  LabelConta.Align  := alClient;
+  LabelConta         := TLabel.Create(LabelContaData);
+  LabelConta.Parent  := LabelContaData ;
+  LabelConta.AutoSize:= False ;
+  LabelConta.Align   := alClient;
 
-  LabelData         := TLabel.Create(LabelContaData);
-  LabelData.Parent  := LabelContaData ;
-  LabelData.Align   := alBottom;
+  LabelData          := TLabel.Create(LabelContaData);
+  LabelData.Parent   := LabelContaData ;
+  LabelData.AutoSize := False ;
+  LabelData.Align    := alBottom;
 
 
 end;
