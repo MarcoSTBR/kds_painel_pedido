@@ -57,7 +57,7 @@ implementation
 Uses Graphics, Dialogs, unitPainelPedidos ,
   unitSetor_PainelDao, unitConta_Pedido_PainelDao, unitConta_Pedido_Painel_ItemDao,
   unitPedidoContaItem, unitPaineldaGradeCorpo, DateUtils, unitSetor_Painel_GrupoDao,
-  Windows, unitfrmbaixapedido, utilSet, unitConfTerminalDao, IniFiles,
+  Windows, unitfrmbaixapedido, utilSet, unitConfTerminalDao, IniFiles, unitSomPedido,
   unitFrmConfiguracaoPainel, unitDao;
 
 
@@ -180,8 +180,10 @@ var y, z, indice : integer ;
     PedidoConta : TPedidoConta ;
     IdsAtuais : TStringList ;
     mudou : boolean ;
+    novoPedido : boolean ;
 begin
   mudou := false ;
+  novoPedido := false ;
   Jaar := getFiltroPedidos(PainelSetor.ID) ;
   IdsAtuais := TStringList.Create ;
   try
@@ -219,8 +221,13 @@ begin
             raise ;
           end;
           mudou := true ;
+          novoPedido := true ;
         end;
      end;
+
+    // som do pedido novo, sem tocar na primeira carga do painel
+    if novoPedido and PainelSetor.Carregado then
+      TocarSomPainel(PainelSetor.ID) ;
 
     // 3) so redesenha se algo mudou (ou na primeira carga)
     if mudou or (not PainelSetor.Carregado) then

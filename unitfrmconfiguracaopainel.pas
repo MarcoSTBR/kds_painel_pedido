@@ -46,8 +46,15 @@ type
     procedure RGpainelSelectionChanged(Sender: TObject);
     procedure SBSairClick(Sender: TObject);
   private
+     EditSom : TEdit ;
+     ChkSomAtivo : TCheckBox ;
+     BtnEscolherSom : TButton ;
+     BtnTestarSom : TButton ;
      procedure CarregarItens ;
      procedure Validar ;
+     procedure CriarCamposSom ;
+     procedure BtnEscolherSomClick(Sender: TObject) ;
+     procedure BtnTestarSomClick(Sender: TObject) ;
   public
      procedure lerParametros(nid :integer) ;
      procedure GravarParametro(nid :integer) ;
@@ -62,7 +69,7 @@ var
 
 
 implementation
-Uses IniFiles, unitGerenciadorDisplay, unitPainelSetor, unitPainelPedidos ;
+Uses IniFiles, unitGerenciadorDisplay, unitPainelSetor, unitPainelPedidos, unitSomPedido ;
 
 {$R *.lfm}
 
@@ -128,7 +135,70 @@ end;
 
 procedure TFrmConfiguracaoPainel.FormShow(Sender: TObject);
 begin
+  CriarCamposSom;
   CarregarItens;
+end;
+
+procedure TFrmConfiguracaoPainel.CriarCamposSom;
+var Lab : TLabel ;
+begin
+  if Assigned(EditSom) then Exit ;
+  Lab := TLabel.Create(Self) ;
+  Lab.Parent := Self ;
+  Lab.Left := 192 ;
+  Lab.Top := 228 ;
+  Lab.Caption := 'Som novo pedido (vazio = pedido.wav):' ;
+  EditSom := TEdit.Create(Self) ;
+  EditSom.Parent := Self ;
+  EditSom.Left := 192 ;
+  EditSom.Top := 246 ;
+  EditSom.Width := 230 ;
+  EditSom.Height := 23 ;
+  BtnEscolherSom := TButton.Create(Self) ;
+  BtnEscolherSom.Parent := Self ;
+  BtnEscolherSom.Left := 426 ;
+  BtnEscolherSom.Top := 246 ;
+  BtnEscolherSom.Width := 28 ;
+  BtnEscolherSom.Height := 23 ;
+  BtnEscolherSom.Caption := '...' ;
+  BtnEscolherSom.OnClick := @BtnEscolherSomClick ;
+  BtnTestarSom := TButton.Create(Self) ;
+  BtnTestarSom.Parent := Self ;
+  BtnTestarSom.Left := 458 ;
+  BtnTestarSom.Top := 246 ;
+  BtnTestarSom.Width := 56 ;
+  BtnTestarSom.Height := 23 ;
+  BtnTestarSom.Caption := 'Testar' ;
+  BtnTestarSom.OnClick := @BtnTestarSomClick ;
+  ChkSomAtivo := TCheckBox.Create(Self) ;
+  ChkSomAtivo.Parent := Self ;
+  ChkSomAtivo.Left := 518 ;
+  ChkSomAtivo.Top := 249 ;
+  ChkSomAtivo.Width := 60 ;
+  ChkSomAtivo.Caption := 'Ativo' ;
+  ChkSomAtivo.Checked := True ;
+end;
+
+procedure TFrmConfiguracaoPainel.BtnEscolherSomClick(Sender: TObject);
+var Dlg : TOpenDialog ;
+begin
+  Dlg := TOpenDialog.Create(Self) ;
+  try
+    Dlg.Filter := 'Arquivos WAV|*.wav|Todos|*.*' ;
+    Dlg.Title := 'Escolher som do novo pedido' ;
+    if Dlg.Execute then
+      EditSom.Text := Dlg.FileName ;
+  finally
+    Dlg.Free ;
+  end;
+end;
+
+procedure TFrmConfiguracaoPainel.BtnTestarSomClick(Sender: TObject);
+begin
+  if Trim(EditSom.Text) <> '' then
+    TocarArquivoSom(EditSom.Text)
+  else
+    TocarArquivoSom(ExtractFilePath(Application.ExeName) + 'pedido.wav') ;
 end;
 
 procedure TFrmConfiguracaoPainel.CarregarItens;
@@ -181,6 +251,10 @@ begin
      Grade_NumeroColunas.AsInteger  :=  INI.ReadInteger(nitem, Grade_NumeroColunas.Name, 5);
      Grade_NumeroLinhas.AsInteger  :=  INI.ReadInteger(nitem, Grade_NumeroLinhas.Name, 2);
      Grade_TamFont.AsInteger       :=  INI.ReadInteger(nitem, Grade_TamFont.Name, 20);
+     if Assigned(EditSom) then
+       EditSom.Text := INI.ReadString(nitem, 'SomNovoPedido', '');
+     if Assigned(ChkSomAtivo) then
+       ChkSomAtivo.Checked := INI.ReadInteger(nitem, 'SomAtivo', 1) <> 0;
 
   finally
     INI.Free;
@@ -210,6 +284,10 @@ begin
     INI.WriteInteger(nitem, Grade_NumeroColunas.Name, Grade_NumeroColunas.AsInteger);
     INI.WriteInteger(nitem, Grade_NumeroLinhas.Name, Grade_NumeroLinhas.AsInteger);
     INI.WriteInteger(nitem, Grade_TamFont.Name, Grade_TamFont.AsInteger);
+    if Assigned(EditSom) then
+      INI.WriteString(nitem, 'SomNovoPedido', EditSom.Text);
+    if Assigned(ChkSomAtivo) then
+      INI.WriteInteger(nitem, 'SomAtivo', Ord(ChkSomAtivo.Checked));
 
   finally
     INI.Free;
